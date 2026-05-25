@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kitty-pink: #FFB5C2;
+  --kitty-rose: #F8A4B8;
+  --kitty-peach: #FFD4B8;
+  --kitty-cream: #FFF5EE;
+  --kitty-lavender: #E8D5F5;
+  --kitty-mint: #B8E8D0;
+  --kitty-sky: #B8D8F0;
+  --kitty-cocoa: #8B6914;
+  --kitty-charcoal: #4A4A4A;
+  --kitty-white: #FFFFFF;
+  --primary: var(--kitty-pink);
+  --bg: var(--kitty-cream);
+  --text: var(--kitty-charcoal);
+  --sidebar-bg: #FFF0F3;
+}
+
+.theme-pastel-pink {
+  --primary: #FFB5C2;
+  --primary-light: #FFD4D8;
+  --bg: #FFF5EE;
+  --sidebar-bg: #FFF0F3;
+  --accent: #F8A4B8;
+}
+
+.theme-pastel-blue {
+  --primary: #B8D8F0;
+  --primary-light: #D4E8F8;
+  --bg: #F5F8FC;
+  --sidebar-bg: #EEF4FA;
+  --accent: #8EC8E8;
+}
+
+.theme-pastel-purple {
+  --primary: #E8D5F5;
+  --primary-light: #F2E8FA;
+  --bg: #FBFAFD;
+  --sidebar-bg: #F5EFFA;
+  --accent: #C8A8E8;
+}
+
+.theme-pastel-mint {
+  --primary: #B8E8D0;
+  --primary-light: #D4F2E4;
+  --bg: #F5FCF8;
+  --sidebar-bg: #EEF8F2;
+  --accent: #8ED8B0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', 'Microsoft YaHei', cursive, sans-serif;
+  background-color: var(--bg);
+  color: var(--kitty-charcoal);
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* Button base */
+.btn-kitty {
+  @apply px-4 py-2 rounded-2xl font-kitty text-sm transition-all duration-200
+         hover:scale-105 active:scale-95 cursor-pointer;
+  background: var(--primary);
+  color: white;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.btn-kitty:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-kitty:active {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Card */
+.card {
+  @apply rounded-3xl p-4 transition-all duration-200;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Input */
+.input-kitty {
+  @apply px-4 py-2 rounded-2xl font-kitty text-sm outline-none transition-all duration-200
+         border-2 border-transparent;
+  background: rgba(255,255,255,0.9);
+}
+
+.input-kitty:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}

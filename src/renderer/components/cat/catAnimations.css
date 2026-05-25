@@ -1,0 +1,177 @@
+.cat-character {
+  transition: transform 0.3s ease;
+}
+
+/* Idle — gentle breathing + occasional blink */
+.cat-idle {
+  animation: idle-breathe 3s ease-in-out infinite;
+}
+.cat-idle .cat-eyes {
+  animation: blink 3s ease-in-out infinite;
+}
+.cat-idle .cat-tail {
+  animation: tail-sway 2s ease-in-out infinite;
+  transform-origin: 150px 200px;
+}
+.cat-idle .cat-ear-left {
+  animation: ear-twitch 4s ease-in-out infinite;
+  transform-origin: 40px 90px;
+}
+.cat-idle .cat-ear-right {
+  animation: ear-twitch-right 4s ease-in-out infinite;
+  transform-origin: 160px 90px;
+}
+
+/* Alarming — jumping */
+.cat-alarming {
+  animation: alarm-jump 0.4s ease-in-out infinite;
+}
+.cat-alarming .cat-eyes {
+  animation: alarm-blink 0.3s ease-in-out infinite;
+}
+.cat-alarming .cat-ear-left {
+  animation: ear-perk 0.3s ease-in-out infinite alternate;
+  transform-origin: 40px 90px;
+}
+.cat-alarming .cat-ear-right {
+  animation: ear-perk 0.3s ease-in-out infinite alternate;
+  transform-origin: 160px 90px;
+}
+.cat-alarming .cat-tail {
+  animation: tail-flick 0.2s ease-in-out infinite alternate;
+  transform-origin: 150px 200px;
+}
+
+/* Happy */
+.cat-happy {
+  animation: happy-bounce 0.6s ease-in-out infinite;
+}
+.cat-happy .cat-tail {
+  animation: tail-wag-happy 0.5s ease-in-out infinite;
+  transform-origin: 150px 200px;
+}
+.cat-happy .cat-paw-left,
+.cat-happy .cat-paw-right {
+  animation: paw-tap 0.5s ease-in-out infinite alternate;
+}
+
+/* Working */
+.cat-working {
+  animation: working-focus 4s ease-in-out infinite;
+}
+.cat-working .cat-eyes {
+  animation: focus-blink 5s ease-in-out infinite;
+}
+
+/* Resting */
+.cat-resting {
+  animation: resting-breathe 4s ease-in-out infinite;
+}
+.cat-resting .cat-eyes {
+  animation: none;
+}
+.cat-resting .cat-body {
+  animation: resting-body 4s ease-in-out infinite;
+}
+
+/* Sad */
+.cat-sad {
+  animation: sad-droop 3s ease-in-out infinite;
+}
+.cat-sad .cat-ear-left,
+.cat-sad .cat-ear-right {
+  animation: ear-droop 3s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes idle-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes tail-sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes ear-twitch {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-20deg); }
+}
+
+@keyframes ear-twitch-right {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(20deg); }
+}
+
+@keyframes alarm-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.05); }
+}
+
+@keyframes alarm-blink {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.2); }
+}
+
+@keyframes ear-perk {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(-5deg) scale(1.1); }
+}
+
+@keyframes tail-flick {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(20deg); }
+}
+
+@keyframes happy-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-15px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-8px); }
+}
+
+@keyframes tail-wag-happy {
+  0%, 100% { transform: rotate(-20deg) scaleY(1); }
+  50% { transform: rotate(20deg) scaleY(0.9); }
+}
+
+@keyframes paw-tap {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+@keyframes working-focus {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+}
+
+@keyframes focus-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.15); }
+}
+
+@keyframes resting-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes resting-body {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95); }
+}
+
+@keyframes sad-droop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(3px) scale(0.98); }
+}
+
+@keyframes ear-droop {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
