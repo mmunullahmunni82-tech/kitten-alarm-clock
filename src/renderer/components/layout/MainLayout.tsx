@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Sidebar from './Sidebar'
 import CatCharacter from '../cat/CatCharacter'
+import CatClock from '../cat/CatClock'
 import { useCatState } from '../../hooks/useCatState'
 
 interface Props {
@@ -29,9 +30,14 @@ export default function MainLayout({ activePage, onNavigate, children }: Props) 
             {children}
           </div>
 
-          {/* Cat character panel */}
-          <div className="w-64 flex-shrink-0 flex items-end justify-center pb-4">
-            <CatCharacter state={catState} />
+          {/* Right panel: clock + cat */}
+          <div className="w-64 flex-shrink-0 flex flex-col items-center justify-between py-4">
+            <div className="flex items-center justify-center" style={{ minHeight: '150px' }}>
+              <CatClock />
+            </div>
+            <div className="flex items-end justify-center">
+              <CatCharacter state={catState} />
+            </div>
           </div>
         </div>
       </div>

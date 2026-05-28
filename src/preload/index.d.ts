@@ -33,16 +33,14 @@ export interface ElectronAPI {
     toggleDate: (id: string, date: string) => Promise<any>
   }
   pomodoro: {
-    start: () => Promise<void>
+    start: (duration: number) => Promise<void>
     pause: () => Promise<void>
-    resume: () => Promise<void>
     stop: () => Promise<void>
-    skipPhase: () => Promise<void>
     getState: () => Promise<any>
     getSettings: () => Promise<any>
     updateSettings: (s: any) => Promise<any>
     onTick: (cb: (data: any) => void) => () => void
-    onPhaseChanged: (cb: (data: any) => void) => () => void
+    onCompleted: (cb: () => void) => () => void
   }
   settings: {
     get: () => Promise<any>

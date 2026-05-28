@@ -2,7 +2,7 @@ const navItems = [
   { id: 'alarms' as const, icon: '⏰', label: '闹钟' },
   { id: 'reminders' as const, icon: '📌', label: '提醒' },
   { id: 'todos' as const, icon: '✅', label: '待办' },
-  { id: 'pomodoro' as const, icon: '🍅', label: '番茄钟' },
+  { id: 'pomodoro' as const, icon: '⏱️', label: '倒计时' },
   { id: 'habits' as const, icon: '🔥', label: '习惯' },
   { id: 'settings' as const, icon: '⚙️', label: '设置' },
 ]

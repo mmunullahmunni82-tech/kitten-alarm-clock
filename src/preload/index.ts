@@ -43,11 +43,9 @@ const api = {
     toggleDate: (id: string, date: string) => ipcRenderer.invoke('habit:toggle-date', { id, date })
   },
   pomodoro: {
-    start: () => ipcRenderer.invoke('pomodoro:start'),
+    start: (duration: number) => ipcRenderer.invoke('pomodoro:start', { duration }),
     pause: () => ipcRenderer.invoke('pomodoro:pause'),
-    resume: () => ipcRenderer.invoke('pomodoro:resume'),
     stop: () => ipcRenderer.invoke('pomodoro:stop'),
-    skipPhase: () => ipcRenderer.invoke('pomodoro:skip-phase'),
     getState: () => ipcRenderer.invoke('pomodoro:get-state'),
     getSettings: () => ipcRenderer.invoke('pomodoro:get-settings'),
     updateSettings: (s: any) => ipcRenderer.invoke('pomodoro:update-settings', s),
@@ -56,10 +54,10 @@ const api = {
       ipcRenderer.on('pomodoro:tick', handler)
       return () => ipcRenderer.removeListener('pomodoro:tick', handler)
     },
-    onPhaseChanged: (cb: (data: any) => void) => {
-      const handler = (_e: any, data: any) => cb(data)
-      ipcRenderer.on('pomodoro:phase-changed', handler)
-      return () => ipcRenderer.removeListener('pomodoro:phase-changed', handler)
+    onCompleted: (cb: () => void) => {
+      const handler = () => cb()
+      ipcRenderer.on('pomodoro:completed', handler)
+      return () => ipcRenderer.removeListener('pomodoro:completed', handler)
     }
   },
   settings: {

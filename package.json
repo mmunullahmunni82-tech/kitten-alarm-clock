@@ -3,6 +3,18 @@
   "version": "1.0.0",
   "description": "小猫闹钟 — 带提醒和任务管理的桌面闹钟应用",
   "main": "./out/main/index.js",
+  "build": {
+    "appId": "com.kitten.alarm",
+    "productName": "小猫闹钟",
+    "directories": { "output": "dist" },
+    "win": {
+      "target": "portable",
+      "icon": "resources/icon.png"
+    },
+    "portable": {
+      "artifactName": "小猫闹钟.exe"
+    }
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",

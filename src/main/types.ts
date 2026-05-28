@@ -45,19 +45,14 @@ export interface Habit {
   createdAt: string
 }
 
-export interface PomodoroSettings {
-  workDuration: number
-  shortBreakDuration: number
-  longBreakDuration: number
-  longBreakInterval: number
+export interface CountdownSettings {
+  duration: number // minutes
 }
 
-export interface PomodoroState {
-  phase: 'idle' | 'work' | 'short-break' | 'long-break'
+export interface CountdownState {
   secondsLeft: number
+  totalSeconds: number
   isRunning: boolean
-  completedSessions: number
-  sessionsUntilLongBreak: number
 }
 
 export interface AppSettings {
@@ -75,6 +70,6 @@ export interface StoreSchema {
   reminders: Reminder[]
   todos: Todo[]
   habits: Habit[]
-  pomodoroSettings: PomodoroSettings
+  countdownSettings: CountdownSettings
   settings: AppSettings
 }

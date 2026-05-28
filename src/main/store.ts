@@ -1,16 +1,13 @@
 import Store from 'electron-store'
-import type { StoreSchema, AppSettings, PomodoroSettings } from './types'
+import type { StoreSchema, AppSettings, CountdownSettings } from './types'
 
 const defaults: StoreSchema = {
   alarms: [],
   reminders: [],
   todos: [],
   habits: [],
-  pomodoroSettings: {
-    workDuration: 25,
-    shortBreakDuration: 5,
-    longBreakDuration: 15,
-    longBreakInterval: 4
+  countdownSettings: {
+    duration: 25
   },
   settings: {
     startMinimized: false,
@@ -37,8 +34,8 @@ export function setTodos(v: StoreSchema['todos']) { store.set('todos', v) }
 export function getHabits() { return store.get('habits') }
 export function setHabits(v: StoreSchema['habits']) { store.set('habits', v) }
 
-export function getPomodoroSettings() { return store.get('pomodoroSettings') }
-export function setPomodoroSettings(v: PomodoroSettings) { store.set('pomodoroSettings', v) }
+export function getCountdownSettings() { return store.get('countdownSettings') }
+export function setCountdownSettings(v: CountdownSettings) { store.set('countdownSettings', v) }
 
 export function getSettings() { return store.get('settings') }
 export function setSettings(v: AppSettings) { store.set('settings', v) }

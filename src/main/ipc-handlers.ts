@@ -1,16 +1,15 @@
 import { ipcMain, BrowserWindow } from 'electron'
 import { randomUUID } from 'crypto'
 import * as store from './store'
-import type { Alarm, Reminder, Todo, Habit, PomodoroSettings, AppSettings } from './types'
+import type { Alarm, Reminder, Todo, Habit, CountdownSettings, AppSettings } from './types'
 import {
   scheduleAlarm, unscheduleAlarm,
   scheduleReminder, unscheduleReminder,
   scheduleAll, snoozeAlarm
 } from './scheduler'
 import {
-  startPomodoro, pausePomodoro, resumePomodoro,
-  stopPomodoro, skipPhase, getPomodoroState,
-  updatePomodoroSettings
+  startCountdown, pauseCountdown,
+  stopCountdown, getCountdownState
 } from './pomodoro-timer'
 
 let mainWindow: BrowserWindow | null = null
@@ -25,7 +24,7 @@ export function registerHandlers(): void {
 
   ipcMain.handle('alarm:create', (_e, data: Omit<Alarm, 'id'>) => {
     const alarms = store.getAlarms()
-    const alarm: Alarm = { ...data, id: randomUUID() }
+    const alarm: Alarm = { ...data, id: randomUUID(), createdAt: new Date().toISOString() }
     alarms.push(alarm)
     store.setAlarms(alarms)
     scheduleAlarm(alarm, mainWindow)
@@ -47,6 +46,7 @@ export function registerHandlers(): void {
     const alarms = store.getAlarms().filter(a => a.id !== id)
     store.setAlarms(alarms)
     unscheduleAlarm(id)
+    return { success: true }
   })
 
   ipcMain.handle('alarm:toggle', (_e, { id }: { id: string }) => {
@@ -76,7 +76,7 @@ export function registerHandlers(): void {
 
   ipcMain.handle('reminder:create', (_e, data: Omit<Reminder, 'id'>) => {
     const reminders = store.getReminders()
-    const reminder: Reminder = { ...data, id: randomUUID() }
+    const reminder: Reminder = { ...data, id: randomUUID(), createdAt: new Date().toISOString() }
     reminders.push(reminder)
     store.setReminders(reminders)
     scheduleReminder(reminder, mainWindow)
@@ -98,6 +98,7 @@ export function registerHandlers(): void {
     const reminders = store.getReminders().filter(r => r.id !== id)
     store.setReminders(reminders)
     unscheduleReminder(id)
+    return { success: true }
   })
 
   ipcMain.handle('reminder:toggle', (_e, { id }: { id: string }) => {
@@ -135,6 +136,7 @@ export function registerHandlers(): void {
   ipcMain.handle('todo:delete', (_e, { id }: { id: string }) => {
     const todos = store.getTodos().filter(t => t.id !== id)
     store.setTodos(todos)
+    return { success: true }
   })
 
   ipcMain.handle('todo:toggle', (_e, { id }: { id: string }) => {
@@ -185,6 +187,7 @@ export function registerHandlers(): void {
   ipcMain.handle('habit:delete', (_e, { id }: { id: string }) => {
     const habits = store.getHabits().filter(h => h.id !== id)
     store.setHabits(habits)
+    return { success: true }
   })
 
   ipcMain.handle('habit:toggle-date', (_e, { id, date }: { id: string; date: string }) => {
@@ -257,16 +260,15 @@ export function registerHandlers(): void {
   })
 
   // ─── Pomodoro ───
-  ipcMain.handle('pomodoro:start', () => startPomodoro())
-  ipcMain.handle('pomodoro:pause', () => pausePomodoro())
-  ipcMain.handle('pomodoro:resume', () => resumePomodoro())
-  ipcMain.handle('pomodoro:stop', () => stopPomodoro())
-  ipcMain.handle('pomodoro:skip-phase', () => skipPhase())
-  ipcMain.handle('pomodoro:get-state', () => getPomodoroState())
-  ipcMain.handle('pomodoro:get-settings', () => store.getPomodoroSettings())
-  ipcMain.handle('pomodoro:update-settings', (_e, settings: PomodoroSettings) => {
-    store.setPomodoroSettings(settings)
-    updatePomodoroSettings(settings)
+  ipcMain.handle('pomodoro:start', (_e, { duration }: { duration: number }) => {
+    startCountdown(duration)
+  })
+  ipcMain.handle('pomodoro:pause', () => pauseCountdown())
+  ipcMain.handle('pomodoro:stop', () => stopCountdown())
+  ipcMain.handle('pomodoro:get-state', () => getCountdownState())
+  ipcMain.handle('pomodoro:get-settings', () => store.getCountdownSettings())
+  ipcMain.handle('pomodoro:update-settings', (_e, settings: CountdownSettings) => {
+    store.setCountdownSettings(settings)
     return settings
   })
 

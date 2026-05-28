@@ -51,7 +51,7 @@ export default function AlarmPage() {
               <span className="ml-3 text-sm font-kitty opacity-60">{alarm.label}</span>
             </div>
           </div>
-          <div className="flex gap-2 opacity-0 hover:opacity-100 transition-opacity">
+          <div className="flex gap-2 opacity-60 hover:opacity-100 transition-opacity">
             <button onClick={() => { setEditingAlarm(alarm); setShowForm(true) }}
               className="px-3 py-1 rounded-xl text-xs font-kitty bg-white/50 hover:bg-white transition-all cursor-pointer">编辑</button>
             <button onClick={() => deleteAlarm(alarm.id)}
@@ -75,7 +75,7 @@ export default function AlarmPage() {
                 </span>
                 <span className="ml-3 text-sm font-kitty">{alarm.label}</span>
               </div>
-              <div className="flex gap-2 opacity-0 hover:opacity-100 transition-opacity">
+              <div className="flex gap-2 opacity-60 hover:opacity-100 transition-opacity">
                 <button onClick={() => { setEditingAlarm(alarm); setShowForm(true) }}
                   className="px-3 py-1 rounded-xl text-xs font-kitty bg-white/50 hover:bg-white transition-all cursor-pointer">编辑</button>
                 <button onClick={() => deleteAlarm(alarm.id)}

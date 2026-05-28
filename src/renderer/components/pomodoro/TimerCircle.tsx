@@ -1,24 +1,10 @@
 interface Props {
   secondsLeft: number
   totalSeconds: number
-  phase: string
+  isRunning: boolean
 }
 
-const phaseLabels: Record<string, string> = {
-  idle: '准备开始',
-  work: '专注工作',
-  'short-break': '短休息',
-  'long-break': '长休息',
-}
-
-const phaseColors: Record<string, string> = {
-  idle: '#ccc',
-  work: 'var(--kitty-rose)',
-  'short-break': 'var(--kitty-mint)',
-  'long-break': 'var(--kitty-lavender)',
-}
-
-export default function TimerCircle({ secondsLeft, totalSeconds, phase }: Props) {
+export default function TimerCircle({ secondsLeft, totalSeconds, isRunning }: Props) {
   const radius = 100
   const circumference = 2 * Math.PI * radius
   const progress = totalSeconds > 0 ? secondsLeft / totalSeconds : 0
@@ -27,13 +13,19 @@ export default function TimerCircle({ secondsLeft, totalSeconds, phase }: Props)
   const minutes = Math.floor(secondsLeft / 60)
   const seconds = secondsLeft % 60
 
+  const label = !isRunning && secondsLeft === 0
+    ? '准备开始'
+    : !isRunning && secondsLeft > 0
+      ? '已暂停'
+      : '倒计时中'
+
   return (
     <div className="flex flex-col items-center">
       <svg width="250" height="250" viewBox="0 0 250 250">
         <circle cx="125" cy="125" r={radius} fill="none" stroke="rgba(0,0,0,0.05)"
           strokeWidth="12" />
         <circle cx="125" cy="125" r={radius} fill="none"
-          stroke={phaseColors[phase] || 'var(--primary)'}
+          stroke="var(--primary)"
           strokeWidth="12" strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
@@ -45,7 +37,7 @@ export default function TimerCircle({ secondsLeft, totalSeconds, phase }: Props)
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </text>
         <text x="125" y="145" textAnchor="middle" className="text-sm font-kitty" fill="var(--kitty-charcoal)" opacity="0.5">
-          {phaseLabels[phase] || phase}
+          {label}
         </text>
       </svg>
     </div>
